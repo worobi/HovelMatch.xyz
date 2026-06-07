@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HovelMatch.xyz</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HovelMatch home">
+        <span class="brand-mark" aria-hidden="true">HM</span>
+        <span>HovelMatch.xyz</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#matches">Matches</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#apply">Apply</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="hill hill-one"></div>
+          <div class="hill hill-two"></div>
+          <div class="cabin cabin-a">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="cabin cabin-b">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="fence"></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Family co-habitation matchmaking for the beautifully underfunded</p>
+          <h1>Find another family to split the hovel with.</h1>
+          <p>
+            Date night is dead. Rent is feral. Meet households with compatible chore ethics,
+            soup strategies, bunk-bed politics, and a shared belief that “rustic” is mostly branding.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#matches">Browse hovels</a>
+            <a class="button ghost" href="#apply">List our hardship</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-match" id="matches" aria-labelledby="matches-title">
+        <div class="section-heading">
+          <p class="eyebrow">Today’s least alarming matches</p>
+          <h2 id="matches-title">Households seeking mutual survival vibes</h2>
+        </div>
+        <aside class="filters" aria-label="Match filters">
+          <label>
+            Family size
+            <select id="familySize">
+              <option value="any">Any size</option>
+              <option value="small">2-3 people</option>
+              <option value="medium">4-5 people</option>
+              <option value="large">6+ people</option>
+            </select>
+          </label>
+          <label>
+            Desired hovel feature
+            <select id="feature">
+              <option value="any">Any feature</option>
+              <option value="basement">Basement mystery room</option>
+              <option value="yard">Vegetable panic yard</option>
+              <option value="quiet">Low-screaming hours</option>
+            </select>
+          </label>
+          <label class="range-label">
+            Tolerance for “cozy”
+            <input id="cozy" type="range" min="1" max="10" value="7" />
+          </label>
+        </aside>
+        <div class="match-grid" id="matchGrid"></div>
+      </section>
+
+      <section class="calculator" id="calculator" aria-labelledby="calculator-title">
+        <div>
+          <p class="eyebrow">The numbers are technically numbers</p>
+          <h2 id="calculator-title">Hovel viability calculator</h2>
+          <p>
+            Estimate whether two families can share one suspiciously affordable dwelling without
+            anyone turning the linen closet into a podcast studio.
+          </p>
+        </div>
+        <form class="calc-panel" id="calcForm">
+          <label>
+            Your monthly rent
+            <input id="rent" type="number" min="0" value="2400" />
+          </label>
+          <label>
+            People moving in
+            <input id="people" type="number" min="2" value="8" />
+          </label>
+          <label>
+            Soup pots owned
+            <input id="soup" type="number" min="0" value="3" />
+          </label>
+          <output id="calcResult" aria-live="polite"></output>
+        </form>
+      </section>
+
+      <section class="application" id="apply" aria-labelledby="apply-title">
+        <div class="section-heading">
+          <p class="eyebrow">Application</p>
+          <h2 id="apply-title">Tell us what kind of household chaos you bring</h2>
+        </div>
+        <form class="application-form" id="applicationForm">
+          <label>
+            Household name
+            <input type="text" name="household" placeholder="The Miller Situation" required />
+          </label>
+          <label>
+            Send plea to
+            <input type="email" name="emailTo" placeholder="matchmaker@hovelmatch.xyz" required />
+          </label>
+          <label>
+            Current economic weather
+            <select name="weather">
+              <option>Light drizzle of subscription debt</option>
+              <option>Sideways rain of childcare costs</option>
+              <option>Full hailstorm of rent increases</option>
+              <option>Atmospheric river of grocery prices</option>
+              <option>Polar vortex of utility bills</option>
+              <option>Heat dome of medical copays</option>
+              <option>Lake-effect flurry of surprise fees</option>
+              <option>Tornado watch for one-income math</option>
+            </select>
+          </label>
+          <div class="household-counts" aria-label="Household counts">
+            <label>
+              Adults
+              <select name="adults">
+                <option>1 adult</option>
+                <option selected>2 adults</option>
+                <option>3 adults</option>
+                <option>4 adults</option>
+                <option>5+ adults</option>
+              </select>
+            </label>
+            <label>
+              Children
+              <select name="children">
+                <option selected>0 children</option>
+                <option>1 child</option>
+                <option>2 children</option>
+                <option>3 children</option>
+                <option>4 children</option>
+                <option>5+ children</option>
+              </select>
+            </label>
+            <label>
+              Animals
+              <select name="animals">
+                <option selected>0 animals</option>
+                <option>1 animal</option>
+                <option>2 animals</option>
+                <option>3 animals</option>
+                <option>4+ animals</option>
+                <option>Uncountable animal situation</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Non-negotiable
+            <textarea name="terms" placeholder="No recorder practice after 8, one emergency cheese drawer, etc."></textarea>
+          </label>
+          <button class="button primary" type="submit">Generate compatibility plea</button>
+        </form>
+        <div class="plea" id="plea" aria-live="polite">
+          <h3>Your plea appears here</h3>
+          <p>Complete the form and we’ll translate your needs into semi-respectable co-hovel language.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>HovelMatch is satire. The rent anxiety, regrettably, is market validated.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
